@@ -1,5 +1,11 @@
 # Day 4 inventory completion
 
+Available in **NetBox v2 2.2.0**. The source checkout and both DtA offline
+archives include the same release. Replace the deployed tool files with the
+new bundle and restart any running dashboard process to load this version.
+Keep the instructor's `.env` and private `v2_reports/day4/` snapshots and journals
+when updating an existing installation.
+
 Day 1 still loads `partial_day1.json`, including the six incorrect addresses and
 Allen Broodly tomato markings. Day 4 uses `reconcile` and `master.json` to update
 existing objects in place. The dashboard's **Complete Day 4 Inventory** button

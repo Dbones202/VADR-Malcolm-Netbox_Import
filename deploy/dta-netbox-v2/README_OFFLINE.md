@@ -1,5 +1,11 @@
 # DtA NetBox v2 — Offline Deploy (air-gapped)
 
+Release: **2.2.0** — Day 4 inventory completion preserves student work.
+Both `dta-netbox-v2-offline.zip` and `dta-netbox-v2-offline.tar.gz` contain
+this release. To update an existing installation, preserve its `.env` and
+private report files, replace the tool files from the new archive, and restart
+the dashboard. Run `./netbox-v2.sh --version` to confirm the loaded version.
+
 Target: Malcolm host, x86_64, python3 (tested 3.10-3.14). No internet used.
 NOTE: Malcolm's base python has no venv/ensurepip, so install.sh installs into ./vendor
 (no venv needed). netbox-v2.sh uses ./venv if present, else ./vendor automatically.
