@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [2.2.0] - 2026-12-01
 
 ### Added
 - Day 4 `reconcile` command with live read-only planning, optional exact saved-plan apply, complete private snapshots, operation journals, baseline contribution reports, and post-apply verification.
@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The dashboard completion action now reconciles in place instead of wiping and rebuilding. It preserves student additions and reports failures accurately.
 - Day 4 selectively removes known Allen Broodly/Broodley signatures and tomato art while preserving surrounding student comments/configuration and appending missing instructor notes.
 - Updated the offline deployment source and bundles with the same behavior.
+- Published Day 4 reconciliation as NetBox v2 release 2.2.0, with matching source and offline-bundle version metadata. The separate Excel importer package remains at 1.3.0.
 
 ---
 

@@ -1,6 +1,6 @@
 # Malcolm NetBox Automation & Cyber Range Tooling
 
-![Version](https://img.shields.io/badge/version-2.1.2-blue.svg)
+![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8+-green.svg)
 ![NetBox](https://img.shields.io/badge/NetBox-v4.2%2B%20%7C%20v4.6%2B-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)
@@ -16,6 +16,10 @@ The repository provides two complementary toolsets:
 1. **`netbox-v2` (`src/netbox_importer_v2`)**: Modern master-driven seeding engine, automated 75-point challenge scorer, and live classroom split-screen scoreboard for cyber range exercises.
 2. **`netbox-excel-importer` (`src/netbox_importer`)**: 3-sheet Excel spreadsheet importer for bulk provisioning devices, IPAM prefixes, interfaces, and primary IPs.
 
+The current NetBox v2 release is **2.2.0**, tracked in `VERSION` and
+`src/netbox_importer_v2/version.py`. The separately packaged Excel importer
+remains at **1.3.0** in `pyproject.toml`.
+
 ---
 
 ## 🚀 NetBox v2 Toolset (`netbox-v2`)
@@ -30,7 +34,8 @@ Designed for NetBox v4.2+ and v4.6+ with first-class `dcim/mac-addresses` and th
   - **Corrected Data**: 6 tampered devices × 3 pts = 18 pts
   - **Missing Entries**: 9 redacted devices × 2 pts = 18 pts
   - **Missing DataFlows**: 13 withheld flows × 3 pts = 39 pts
-- **Live Classroom Scoreboard (`dashboard`)**: Browser-based split-screen dashboard (`http://localhost:8080/`) displaying Team Delta (Neon Blue) vs Team Omega (Energetic Orange) with auto-updating progress bars and a hidden PIN-protected admin console (`Ctrl+Shift+A` or footer dot) featuring one-click student permissions verification/lockdown, environment resets, and complete CTF master push.
+- **Live Classroom Scoreboard (`dashboard`)**: Browser-based split-screen dashboard (`http://localhost:8080/`) displaying Team Delta (Neon Blue) vs Team Omega (Energetic Orange) with auto-updating progress bars and a hidden PIN-protected admin console (`Ctrl+Shift+A`, `Alt+Shift+A`, or footer dot). Instructor controls include Day 1 seeding, Day 4 completion that preserves student work, a destructive Clean Slate reset, and per-item score overrides. Permission management uses the separate `perms` CLI command.
+- **Day 4 Completion (`snapshot`, `reconcile`)**: Capture a Day 1 baseline, preview answer-key changes, and apply an exact saved plan while retaining student additions. Private snapshots, contribution reports, and operation journals support review and recovery.
 - **Student Permissions & Group Isolation (`perms`)**: Automatically manages user groups (creating and isolating users into `student` while stripping `admin`), revokes superuser/staff overrides, and enforces least-privilege NetBox object permissions with dynamic `$user` changelog constraints so students cannot see admin/API modifications.
 - **Unified Multi-Team Environment (`.env`)**: Manages both Delta and Omega instances from one `.env` file with support for `--localhost [delta|omega]` and `--team [delta|omega]`.
 - **Adaptive Rate Limiting & Terminal Progress Bar**: Paced requests (`NETBOX_PACE_MS`), 4-tier exponential backoff retries, and live `rich.progress` displays (`102/500 items`) to prevent Docker/Gunicorn worker exhaustion on Malcolm VMs.
