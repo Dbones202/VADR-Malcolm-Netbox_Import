@@ -48,7 +48,7 @@ def create_template_excel(file_path: str = "netbox_test_devices.xlsx") -> str:
         ("NETBOX_PATH", "/netbox", "URL path prefix for Malcolm NetBox (default /netbox)"),
         ("NETBOX_PORT", "443", "Port number (443 for HTTPS, 80/8000 for HTTP)"),
         ("NETBOX_SCHEME", "https", "http or https"),
-        ("NETBOX_TOKEN", "ee9f0df1ea49b6bbfda7462cb21a446d777b2f4d", "NetBox REST API Token"),
+        ("NETBOX_TOKEN", "<your_netbox_api_token>", "NetBox REST API Token (replace with your NetBox API token)"),
         ("SITE_NAME", "Malcolm Site", "NetBox Site name (created if missing)"),
         ("DEVICE_ROLE", "Generic Device", "NetBox Device Role (created if missing)"),
         ("MANUFACTURER", "Unknown", "NetBox Manufacturer (created if missing)"),

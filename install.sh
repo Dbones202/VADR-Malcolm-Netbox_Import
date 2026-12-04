@@ -13,7 +13,7 @@ echo "============================================================"
 # 1. Verify Python 3 is available
 if ! command -v python3 &> /dev/null; then
     echo "[-] Error: 'python3' executable could not be found."
-    echo "    Please install Python 3 (3.8 or higher) before running this installer."
+    echo "    Please install Python 3 (3.10 or higher) before running this installer."
     exit 1
 fi
 
@@ -21,9 +21,9 @@ PY_VERSION=$(python3 -c "import sys; print(f'{sys.version_info.major}.{sys.versi
 PY_MAJOR=$(python3 -c "import sys; print(sys.version_info.major)")
 PY_MINOR=$(python3 -c "import sys; print(sys.version_info.minor)")
 
-if [ "$PY_MAJOR" -lt 3 ] || ([ "$PY_MAJOR" -eq 3 ] && [ "$PY_MINOR" -lt 8 ]); then
+if [ "$PY_MAJOR" -lt 3 ] || ([ "$PY_MAJOR" -eq 3 ] && [ "$PY_MINOR" -lt 10 ]); then
     echo "[-] Error: Python version $PY_VERSION is not supported."
-    echo "    NetBox Excel Importer requires Python 3.8+."
+    echo "    NetBox Excel Importer requires Python 3.10+."
     exit 1
 fi
 
