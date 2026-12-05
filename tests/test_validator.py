@@ -22,6 +22,7 @@ class TestValidator(unittest.TestCase):
         self.assertTrue(res.is_valid, f"Validation errors found: {res.errors}")
         self.assertEqual(len(res.devices), 10)
         self.assertEqual(res.config["NETBOX_HOST"], "192.168.1.172")
+        self.assertEqual(res.config["NETBOX_TOKEN"], "<your_netbox_api_token>")
         self.assertEqual(res.config["INTERFACE_NAME"], "eth0")
 
     def test_custom_mask_preservation(self):

@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-excel-importer"
-version = "1.3.0"
-description = "A self-contained Python CLI to validate and import devices, interfaces, and primary IPs into NetBox from Excel."
+version = "1.4.0"
+description = "VADR Malcolm NetBox Excel Importer: self-contained Python CLI to validate and import IPAM prefixes, devices, interfaces, and primary IPs into NetBox from Excel."
 readme = "README.md"
-authors = [{ name = "Malcolm NetBox Automation Team" }]
+authors = [{ name = "VADR / Malcolm NetBox Automation Team" }]
 license = { text = "MIT" }
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
     "pynetbox>=7.0.0",
     "openpyxl>=3.1.0",
